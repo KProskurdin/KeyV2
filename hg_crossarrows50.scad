@@ -33,7 +33,8 @@ module mhglayout(list, profile="dcs", legends=undef, front_legends=undef, row_sc
             cherry() { // (row+4) % 5 + 1
           $row = row;
           $column = column;
-
+          // homing bump on F and J for touch typing
+          $key_bump = legends[row][column][0][0] == "f" || legends[row][column][0][0] == "j";
             if (key_length == 6.25) {
               spacebar() {
                 if ($children) {
